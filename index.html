@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root{
     --paper:#f6f3ec; --paper-2:#efeadf; --card:#fbf9f4; --ink:#1b1d1c; --ink-2:#4a4f4c; --ink-3:#7a7f7b;
@@ -119,8 +120,8 @@
   h2 em{font-style:italic;color:var(--accent-2)}
 
   /* reveal */
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
 
   /* projects */
   .projects{display:grid;gap:28px}
@@ -228,10 +229,10 @@
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
+    .js .reveal{opacity:1;transform:none}
     .stamp{opacity:1}
   }
-  @media print{nav,.actions,.marquee,#progress{display:none}.reveal{opacity:1;transform:none}}
+  @media print{nav,.actions,.marquee,#progress{display:none}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -271,9 +272,9 @@
         <div class="dash" aria-hidden="true">
           <div class="dash-top"><i></i><i></i><i></i>analysis_dashboard<span class="live">live</span></div>
           <div class="kpis">
-            <div class="kpi"><b data-count="1" data-suffix="M+">0</b><small>transactions</small></div>
-            <div class="kpi"><b data-count="98" data-suffix="%">0</b><small>model accuracy</small></div>
-            <div class="kpi"><b data-count="20.8" data-dec="1" data-suffix="k">0</b><small>articles</small></div>
+            <div class="kpi"><b data-count="1" data-suffix="M+">1M+</b><small>transactions</small></div>
+            <div class="kpi"><b data-count="98" data-suffix="%">98%</b><small>model accuracy</small></div>
+            <div class="kpi"><b data-count="20.8" data-dec="1" data-suffix="k">20.8k</b><small>articles</small></div>
           </div>
           <div class="chart">
             <svg viewBox="0 0 300 120">
@@ -348,9 +349,9 @@
           <h3>Fake News Detection</h3>
           <p>A machine-learning web app that classifies a news article as reliable or unreliable from its title, author and body text, built to act as a first-pass filter against misinformation.</p>
           <div class="metrics">
-            <div class="metric"><b data-count="98" data-suffix="%">0</b><small>test accuracy</small></div>
-            <div class="metric"><b data-count="0.98" data-dec="2">0</b><small>F1, both classes</small></div>
-            <div class="metric"><b data-count="20.8" data-dec="1" data-suffix="k">0</b><small>labelled articles</small></div>
+            <div class="metric"><b data-count="98" data-suffix="%">98%</b><small>test accuracy</small></div>
+            <div class="metric"><b data-count="0.98" data-dec="2">0.98</b><small>F1, both classes</small></div>
+            <div class="metric"><b data-count="20.8" data-dec="1" data-suffix="k">20.8k</b><small>labelled articles</small></div>
           </div>
           <ul>
             <li>Cleaned and tokenised text with NLTK (stop-word removal, lemmatisation), then built TF-IDF features.</li>
@@ -528,18 +529,21 @@
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  // count-up numbers
+  // count-up numbers: the real value is already in the HTML, this only animates it
   function countUp(el){
+    if (el.dataset.done) return; el.dataset.done = '1';
     var target = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
-    if (reduce){ el.textContent = target.toFixed(dec) + suf; return; }
+    var final = target.toFixed(dec) + suf;
+    if (reduce || document.hidden){ el.textContent = final; return; }
     var t0 = null, dur = 1400;
     function step(t){
       if(!t0) t0 = t;
       var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * e).toFixed(dec) + suf;
+      el.textContent = p < 1 ? (target * e).toFixed(dec) + suf : final;
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
+    setTimeout(function(){ el.textContent = final; }, dur + 300);
   }
 
   // reveal on scroll
@@ -550,7 +554,7 @@
       en.target.querySelectorAll('[data-count]').forEach(countUp);
       io.unobserve(en.target);
     });
-  }, {threshold:.15});
+  }, {threshold:0, rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(function(el, i){
     el.style.transitionDelay = (i % 3) * 80 + 'ms';
     io.observe(el);
