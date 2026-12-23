@@ -177,6 +177,7 @@
   .skill:hover .ico{animation:wave 1.2s ease-in-out}
   .skill h4{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:12px}
   .skill .stack{margin:0}
+  .skill.wide{grid-column:1/-1}
   .skill .stack span.core{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 
   /* edu */
@@ -273,7 +274,7 @@
           <div class="dash-top"><i></i><i></i><i></i>analysis_dashboard<span class="live">live</span></div>
           <div class="kpis">
             <div class="kpi"><b data-count="1" data-suffix="M+">1M+</b><small>transactions</small></div>
-            <div class="kpi"><b data-count="98" data-suffix="%">98%</b><small>model accuracy</small></div>
+            <div class="kpi"><b data-count="98.1" data-dec="1" data-suffix="%">98.1%</b><small>model accuracy</small></div>
             <div class="kpi"><b data-count="20.8" data-dec="1" data-suffix="k">20.8k</b><small>articles</small></div>
           </div>
           <div class="chart">
@@ -314,8 +315,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Pandas</span><span>NumPy</span><span>MySQL</span><span>Oracle</span><span>Spark</span><span>Hadoop</span><span>AWS</span><span>scikit-learn</span><span>Data cleaning</span><span>Dashboards</span>
-    <span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Pandas</span><span>NumPy</span><span>MySQL</span><span>Oracle</span><span>Spark</span><span>Hadoop</span><span>AWS</span><span>scikit-learn</span><span>Data cleaning</span><span>Dashboards</span>
+    <span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Pandas</span><span>NumPy</span><span>MySQL</span><span>Oracle</span><span>SQLite</span><span>Hadoop</span><span>AWS</span><span>scikit-learn</span><span>Data cleaning</span><span>Dashboards</span>
+    <span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Pandas</span><span>NumPy</span><span>MySQL</span><span>Oracle</span><span>SQLite</span><span>Hadoop</span><span>AWS</span><span>scikit-learn</span><span>Data cleaning</span><span>Dashboards</span>
   </div>
 </div>
 
@@ -339,7 +340,7 @@
             <g class="stamp" style="animation-delay:.4s"><rect x="290" y="44" width="86" height="26" rx="13" fill="#5fc28d"/><text x="333" y="61" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#0f2a28">RELIABLE</text></g>
             <g class="stamp" style="animation-delay:1.4s"><rect x="280" y="114" width="96" height="26" rx="13" fill="#e07a3c"/><text x="328" y="131" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#0f2a28">UNRELIABLE</text></g>
             <g class="stamp" style="animation-delay:2.4s"><rect x="290" y="184" width="86" height="26" rx="13" fill="#5fc28d"/><text x="333" y="201" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#0f2a28">RELIABLE</text></g>
-            <text x="390" y="262" text-anchor="end" font-family="Fraunces,Georgia,serif" font-size="30" fill="#e9c46a">98%</text>
+            <text x="390" y="262" text-anchor="end" font-family="Fraunces,Georgia,serif" font-size="30" fill="#e9c46a">98.1%</text>
             <text x="390" y="280" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#8fb5ac">test accuracy</text>
           </svg>
           <div class="viz-label">classifier.predict(article)</div>
@@ -349,14 +350,15 @@
           <h3>Fake News Detection</h3>
           <p>A machine-learning web app that classifies a news article as reliable or unreliable from its title, author and body text, built to act as a first-pass filter against misinformation.</p>
           <div class="metrics">
-            <div class="metric"><b data-count="98" data-suffix="%">98%</b><small>test accuracy</small></div>
+            <div class="metric"><b data-count="98.1" data-dec="1" data-suffix="%">98.1%</b><small>test accuracy</small></div>
             <div class="metric"><b data-count="0.98" data-dec="2">0.98</b><small>F1, both classes</small></div>
             <div class="metric"><b data-count="20.8" data-dec="1" data-suffix="k">20.8k</b><small>labelled articles</small></div>
           </div>
           <ul>
             <li>Cleaned and tokenised text with NLTK (stop-word removal, lemmatisation), then built TF-IDF features.</li>
             <li>Compared Logistic Regression against Multinomial Naive Bayes (83%). Chose Logistic Regression because Naive Bayes missed 853 unreliable articles.</li>
-            <li>Saved the scikit-learn pipeline with joblib and served predictions through a Flask app.</li>
+            <li>Built a Flask web app that shows the prediction probability and highlights the important words behind each prediction.</li>
+            <li>Analysed missing values, article length and word patterns to understand what unreliable articles look like.</li>
           </ul>
           <div class="stack"><span>Python</span><span>scikit-learn</span><span>NLTK</span><span>TF-IDF</span><span>Flask</span><span>Pandas</span></div>
           <a class="link" href="https://github.com/VATSAL10022/Fake-News-Detection-Application" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
@@ -381,13 +383,19 @@
           <div class="viz-label">SELECT … NTILE(5) OVER (…)</div>
         </div>
         <div>
-          <span class="tag wip">In progress · SQL · Power BI</span>
+          <span class="tag done">Python · SQL · Power BI</span>
           <h3>Retail Sales &amp; Customer Analysis</h3>
           <p>End-to-end analysis of about 1 million transactions from a UK online gift retailer (2009 to 2011), answering what management wants to know: how revenue trends, what drives it, who the most valuable customers are, and who is about to churn.</p>
+          <div class="metrics">
+            <div class="metric"><b data-count="771" data-suffix="k">771k</b><small>clean rows in SQLite</small></div>
+            <div class="metric"><b data-count="71" data-suffix="%">71%</b><small>of revenue from the top 25% of customers</small></div>
+            <div class="metric"><b data-count="814">814</b><small>at-risk customers flagged</small></div>
+          </div>
           <ul>
-            <li>Data cleaning in Python: removed duplicates, cancelled invoices, returns, zero-price rows and fee codes, with every removal logged in a data-quality report.</li>
-            <li>Business questions answered in SQL using CTEs, window functions, NTILE and LAG.</li>
-            <li>RFM customer segmentation and cohort retention analysis, presented in a Power BI dashboard.</li>
+            <li>Cleaned about 1 million transactions with Pandas (removing duplicates, cancellations, returns and fee codes) down to 771,000 clean rows, and loaded them into SQLite.</li>
+            <li>Answered 9 business questions in SQL using common table expressions and window functions.</li>
+            <li>Built RFM customer segmentation showing that 25% of customers drive 71% of revenue, and flagged 814 at-risk customers.</li>
+            <li>Presented the findings in a 3-page Power BI dashboard with 5 business recommendations.</li>
           </ul>
           <div class="stack"><span>Python</span><span>Pandas</span><span>SQL</span><span>SQLite</span><span>RFM</span><span>Cohort analysis</span><span>Power BI</span></div>
           <a class="link" href="https://github.com/VATSAL10022/retail-sales-customer-analysis" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
@@ -450,10 +458,10 @@
         <h3>Internship Trainee, Data Analysis (Python)</h3>
         <p class="org">E-Connect Solutions</p>
         <ul>
-          <li>Completed a hands-on internship focused on data analysis with Python.</li>
-          <li>Applied NumPy and Pandas for data handling and analysis tasks.</li>
-          <li>Worked with a team on Python scripting, debugging and project delivery.</li>
-          <li>Contributed to small-scale projects, improving code quality and efficiency while meeting deadlines.</li>
+          <li>Wrote and debugged Python scripts for small-scale team projects.</li>
+          <li>Used NumPy and Pandas for data handling and analysis tasks.</li>
+          <li>Improved existing code for readability and efficiency alongside the team.</li>
+          <li>Took part in the full project cycle, from planning to testing and delivery, and delivered on deadline.</li>
         </ul>
       </div>
     </div>
@@ -464,12 +472,13 @@
   <div class="wrap">
     <div class="sec-head reveal"><div class="sec-num">03 / Skills</div><h2>What I <em>work with</em></h2></div>
     <div class="skills">
-      <div class="skill reveal"><span class="ico">📊</span><h4>Analysis &amp; BI</h4><div class="stack"><span class="core">SQL</span><span class="core">Power BI</span><span class="core">Tableau</span><span class="core">Excel</span><span>Data cleaning</span><span>Dashboards</span><span>Reporting</span></div></div>
-      <div class="skill reveal"><span class="ico">🐍</span><h4>Programming</h4><div class="stack"><span class="core">Python</span><span>NumPy</span><span>Pandas</span><span>Java</span><span>C++</span></div></div>
-      <div class="skill reveal"><span class="ico">🗄️</span><h4>Databases</h4><div class="stack"><span>MySQL</span><span>Oracle Database</span><span>DBMS</span></div></div>
-      <div class="skill reveal"><span class="ico">⚙️</span><h4>Big data &amp; ETL</h4><div class="stack"><span>Hadoop</span><span>Hive</span><span>Spark</span><span>EMR</span><span>Informatica</span><span>ODI</span><span>SSIS</span><span>BODI</span><span>DataStage</span></div></div>
-      <div class="skill reveal"><span class="ico">🛠️</span><h4>Tools &amp; platforms</h4><div class="stack"><span>Git</span><span>GitHub</span><span>VS Code</span><span>AWS</span><span>WordPress</span></div></div>
-      <div class="skill reveal"><span class="ico">🧠</span><h4>CS fundamentals</h4><div class="stack"><span>DSA</span><span>OOP</span><span>Operating Systems</span><span>Computer Networks</span></div></div>
+      <div class="skill reveal"><span class="ico">📊</span><h4>Analysis &amp; BI</h4><div class="stack"><span class="core">SQL</span><span class="core">Power BI</span><span class="core">Tableau</span><span class="core">Excel</span><span>Data cleaning</span><span>Customer segmentation</span><span>Cohort analysis</span><span>Dashboards</span><span>Reporting</span></div></div>
+      <div class="skill reveal"><span class="ico">🐍</span><h4>Programming</h4><div class="stack"><span class="core">Python</span><span>Pandas</span><span>NumPy</span><span>scikit-learn</span><span>SQL</span><span>Java</span><span>C++</span></div></div>
+      <div class="skill reveal"><span class="ico">🤖</span><h4>Machine learning</h4><div class="stack"><span>Classification</span><span>NLP</span><span>Model evaluation</span></div></div>
+      <div class="skill reveal"><span class="ico">🗄️</span><h4>Databases</h4><div class="stack"><span>MySQL</span><span>SQLite</span><span>Oracle Database</span><span>DBMS</span></div></div>
+      <div class="skill reveal"><span class="ico">⚙️</span><h4>Big data &amp; ETL</h4><div class="stack"><span>Hadoop</span><span>Hive</span><span>EMR</span><span>Informatica</span><span>ODI</span><span>SSIS</span><span>BODI</span><span>DataStage</span></div></div>
+      <div class="skill reveal"><span class="ico">🛠️</span><h4>Tools &amp; platforms</h4><div class="stack"><span>Git</span><span>GitHub</span><span>Jupyter</span><span>VS Code</span><span>AWS</span><span>WordPress</span></div></div>
+      <div class="skill reveal wide"><span class="ico">🧠</span><h4>CS fundamentals</h4><div class="stack"><span>DSA</span><span>OOP</span><span>Operating Systems</span><span>Computer Networks</span></div></div>
     </div>
   </div>
 </section>
